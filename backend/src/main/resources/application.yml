@@ -1,0 +1,68 @@
+spring:
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  application:
+    name: foodfenzy
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:15433/foodfenzy}
+    username: ${DATABASE_USER:foodfenzy}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  session:
+    jdbc:
+      initialize-schema: never
+    timeout: 30m
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS_REQUIRED:false}
+      mail.smtp.starttls.required: ${MAIL_STARTTLS_REQUIRED:false}
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: ${COOKIE_SECURE:false}
+        same-site: lax
+  error:
+    include-message: never
+    include-stacktrace: never
+app:
+  payments:
+    enabled: ${PAYMENTS_ENABLED:false}
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+  trusted-proxies: ${CLIENT_IP_TRUSTED_PROXIES:}
+  upload-dir: ${UPLOAD_DIR:.tooling/uploads}
+  public-url: ${APP_PUBLIC_URL:http://localhost:8088}
+  mail-from: ${MAIL_FROM:Food Fenzy <hello@foodfenzy.test>}
+  signup-minutes: 30
+  reset-minutes: 15
+  seed: ${SEED_DATA:true}
+  session-hours: 12
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+springdoc:
+  api-docs:
+    path: /api/v1/openapi
+  swagger-ui:
+    path: /api/v1/docs

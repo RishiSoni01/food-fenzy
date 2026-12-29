@@ -1,0 +1,47 @@
+.env
+.env.*
+!.env.example
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+.tooling/
+*.log
+
+backups/
+frontend/*.tsbuildinfo
+
+# Local credentials, editor state and assistant/workstation metadata
+.aws/
+.codex/
+.agents/
+.idea/
+*.iml
+.DS_Store
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private storage, backups and temporary artifacts
+uploads/
+*.dump
+*.backup
+*.sql.gz
+*.tar
+*.tar.gz
+*.zip
+tmp/
+__pycache__/
+*.pyc
+
+# Superseded source and local evidence are not publication assets
+review-source/
+AUDIT_REPORT.md
+docs/screenshots/
+
+# Keep only the reviewed lightweight learning entry points
+/docs/learning/*
+!/docs/learning/README.md
+!/docs/learning/Food-Fenzy-Interview-Quick-Guide.md

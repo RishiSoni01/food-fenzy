@@ -1,0 +1,14 @@
+node_modules
+dist
+test-results
+playwright-report
+.git
+.env
+.env.*
+!.env.example
+.aws
+.idea
+uploads
+backups
+*.dump
+*.log

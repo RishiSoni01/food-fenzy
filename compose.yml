@@ -1,0 +1,47 @@
+name: foodfenzy
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: foodfenzy
+      POSTGRES_USER: foodfenzy
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Run scripts/setup.sh first}
+    ports: ["127.0.0.1:15433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foodfenzy"]
+      interval: 5s
+      retries: 20
+  mailpit:
+    image: axllent/mailpit:v1.29.2
+    ports: ["127.0.0.1:8025:8025", "127.0.0.1:1025:1025"]
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/foodfenzy
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      UPLOAD_DIR: /data/uploads
+      CLIENT_IP_TRUSTED_PROXIES: frontend
+      PAYMENTS_ENABLED: ${PAYMENTS_ENABLED:-false}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      MAIL_HOST: mailpit
+      APP_PUBLIC_URL: http://localhost:8088
+    volumes: ["documents:/data/uploads"]
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/actuator/health"]
+      interval: 5s
+      start_period: 30s
+      retries: 30
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8088:80"]
+    depends_on:
+      backend: {condition: service_healthy}
+volumes:
+  pgdata:
+  documents:

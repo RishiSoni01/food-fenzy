@@ -1,0 +1,12 @@
+target
+.tooling
+.git
+.env
+.env.*
+!.env.example
+.aws
+.idea
+uploads
+backups
+*.dump
+*.log
